@@ -57,6 +57,13 @@ namespace app.Helpers
                 Console.WriteLine("\nError, stock must be number");
                 return false;
             }
+
+            if(price < 0 || stock  < 0)
+            {
+                Console.WriteLine("\nError, stock and price can't be lower than 0");
+                return false;
+            }
+
             return true;
         }
 
