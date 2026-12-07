@@ -33,6 +33,8 @@ namespace app
 
             var webShop = new Webshop(items, users);
 
+            webShop.RunApplication();
+
 
         }
     }

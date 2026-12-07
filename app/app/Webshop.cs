@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using app.Helpers;
 
 namespace app
 {
@@ -14,6 +15,30 @@ namespace app
         {
             Items = items;
             Users = users;
+        }
+
+
+        public void RunApplication()
+        {
+            while (true)
+            {
+                string? input = Pages.PrintMainMenu();
+                switch (input)
+                {
+                    case "1":
+                        break;
+
+                    case "2":
+                        break;
+
+                    case "3":
+                        return;
+
+                    default:
+                        Console.WriteLine("Wrong input entered");
+                        break;
+                }
+            }
         }
 
     }
