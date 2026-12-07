@@ -13,13 +13,13 @@ namespace app.Models
 
         OrderStatus OrderStatus { get; set; }
 
-        public Order(int id, OrderStatus orderStatus)
+        public Order()
         {
-            Id = id;
+            Id = NextId;
             NextId++;
 
             CreatedAt = DateOnly.FromDateTime(DateTime.Today);
-            OrderStatus = orderStatus;
+            OrderStatus = OrderStatus.Processing;
         }
     }
 }
