@@ -7,7 +7,7 @@ namespace app
     {
         static void Main(string[] args)
         {
-
+            var user = new User("josip", "milic");
         }
     }
 }
