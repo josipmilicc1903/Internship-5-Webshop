@@ -7,7 +7,7 @@ namespace app.Models
 {
     internal class Order
     {
-        static int NextId = 0;
+        static int NextId = 1;
         public int Id { get; init; }
         DateOnly CreatedAt { get; init; }
 

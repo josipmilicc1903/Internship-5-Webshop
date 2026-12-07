@@ -12,9 +12,9 @@ namespace app.Models
         public int ItemId { get; init; }
         public int Quantity { get; internal set; }
 
-        public int Price { get; internal set; }
+        public double Price { get; internal set; }
 
-        public OrderItem(int orderId, int itemId, int quantity, int price)
+        public OrderItem(int orderId, int itemId, int quantity, double price)
         {
             Id = NextId;
             NextId++;
