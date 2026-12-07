@@ -32,6 +32,7 @@ namespace app.Services
                         break;
 
                     case "3":
+                        SearchItem();
                         break;
 
                     case "4":
@@ -71,6 +72,31 @@ namespace app.Services
 
         }
 
+        void SearchItem()
+        {
+            while (true)
+            {
+                string? input = Pages.PrintSearchItemMenu();
+                switch (input)
+                {
+                    case "1":
+
+                        break;
+
+                    case "2":
+
+                        break;
+
+                    case "3":
+                        return;
+
+                    default:
+                        Console.WriteLine("Wrong input entered");
+                        break;
+                }
+
+            }
+        }
 
 
 

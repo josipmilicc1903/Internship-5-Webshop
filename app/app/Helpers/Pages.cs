@@ -24,7 +24,7 @@ namespace app.Helpers
 
         }
 
-        internal static string? PrintItemMenu()
+        public static string? PrintItemMenu()
         {
             string template = """
                 ITEM MENU
@@ -36,6 +36,23 @@ namespace app.Helpers
                 3 - Search Item
 
                 4 - Back to main menu
+
+                """;
+
+            string? option = InputHelpers.ReturnInput(template);
+            return option;
+        }
+
+        public static string? PrintSearchItemMenu()
+        {
+            string template = """
+                SEARCH ITEM 
+
+                1 - Search by name
+
+                2 - Search by category
+
+                3 - Back 
 
                 """;
 
