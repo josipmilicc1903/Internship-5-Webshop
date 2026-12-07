@@ -8,12 +8,14 @@ namespace app.Services
 {
     internal class OrderServices
     {
-        DataStore _DataSet;
+        DataStore _DataStore;
 
-        public OrderServices(DataStore dataset)
+        public OrderServices(DataStore dataStore)
         {
-            _DataSet = dataset;
+            _DataStore = dataStore;
         }
+
+
 
     }
 }

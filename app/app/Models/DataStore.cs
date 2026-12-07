@@ -9,10 +9,13 @@ namespace app.Models
         public List<Item> Items { get; set; }
         public List<User> Users { get; set; }
 
-        public DataStore(List<Item> items, List<User> users)
+        public List<OrderItem> OrderItem { get; set; }
+
+        public DataStore(List<Item> items, List<User> users, List<OrderItem> orderItem)
         {
             Items = items;
             Users = users;
+            OrderItem = orderItem;
         }
     }
 }
