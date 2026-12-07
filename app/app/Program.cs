@@ -31,7 +31,8 @@ namespace app
                 new User("Luka", "Novak", "56789012345")
             };
 
-            var webShop = new Webshop(items, users);
+            var dataStore = new DataStore(items, users);
+            var webShop = new Webshop(dataStore);
 
             webShop.RunApplication();
 

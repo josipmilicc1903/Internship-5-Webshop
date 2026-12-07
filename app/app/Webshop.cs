@@ -8,13 +8,11 @@ namespace app
 {
     internal class Webshop
     {
-        List<Item> Items { get; set; }
-        List<User> Users { get; set; }
+        DataStore DataStore { get; set; }
 
-        public Webshop(List<Item> items, List<User> users)
+        public Webshop(DataStore dataStore)
         {
-            Items = items;
-            Users = users;
+            DataStore = dataStore;
         }
 
 
