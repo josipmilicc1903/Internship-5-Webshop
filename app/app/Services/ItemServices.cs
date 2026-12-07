@@ -84,7 +84,7 @@ namespace app.Services
                         break;
 
                     case "2":
-
+                        SearchByItemCategory();
                         break;
 
                     case "3":
@@ -103,7 +103,28 @@ namespace app.Services
             Console.Write("\nSearch by name: ");
             string? input = Console.ReadLine();
 
+            if (input == null)
+                return;
+
             var list = _DataStore.Items.Where(i => i.ItemName.Contains(input, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            ListAllItems(list);
+
+        }
+
+
+        void SearchByItemCategory()
+        {
+            Console.Write("\nSearch by category: ");
+            string? input = Console.ReadLine();
+
+            if (input == null)
+                return;
+
+            if (!Enum.TryParse<ItemCategory>(input, true, out ItemCategory category))
+                return;
+
+            var list = _DataStore.Items.Where(i => i.Category == category).ToList();
 
             ListAllItems(list);
 
