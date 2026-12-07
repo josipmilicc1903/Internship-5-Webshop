@@ -24,7 +24,7 @@ namespace app.Services
                 switch (input)
                 {
                     case "1":
-                        ListAllItems();
+                        ListAllItems(_DataStore.Items);
                         break;
 
                     case "2":
@@ -46,9 +46,9 @@ namespace app.Services
 
         }
 
-        public void ListAllItems()
+        public void ListAllItems(List<Item> items)
         {
-            foreach(var item in _DataStore.Items)
+            foreach(var item in items)
             {
                 item.PrintInfo();
             }
@@ -80,7 +80,7 @@ namespace app.Services
                 switch (input)
                 {
                     case "1":
-
+                        SearchByItemName();
                         break;
 
                     case "2":
@@ -96,6 +96,17 @@ namespace app.Services
                 }
 
             }
+        }
+
+        void SearchByItemName()
+        {
+            Console.Write("\nSearch by name: ");
+            string? input = Console.ReadLine();
+
+            var list = _DataStore.Items.Where(i => i.ItemName.Contains(input, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            ListAllItems(list);
+
         }
 
 
