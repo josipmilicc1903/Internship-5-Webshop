@@ -13,13 +13,16 @@ namespace app.Models
 
         public string LastName { get; init; }
 
-        public User(string firstName, string lastName)
+        public string Oib { get; init; }
+
+        public User(string firstName, string lastName, string oib)
         {
             Id = NextId;
             NextId++;
 
             FirstName = firstName;
             LastName = lastName;
+            Oib = oib;
         }
     }
 }
