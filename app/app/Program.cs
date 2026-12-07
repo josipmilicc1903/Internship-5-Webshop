@@ -24,9 +24,9 @@ namespace app
 
             List<Order> orders = new List<Order>
             {
-                new Order(),
-                new Order(),
-                new Order()
+                new Order(1),
+                new Order(3),
+                new Order(2)
             };
 
 
@@ -60,7 +60,7 @@ namespace app
                 new User("Luka", "Novak", "56789012345")
             };
 
-            var dataStore = new DataStore(items, users, new List<Order>(),new List<OrderItem>());
+            var dataStore = new DataStore(items, users,orders,orderItems);
             var webShop = new Webshop(dataStore);
 
             webShop.RunApplication();

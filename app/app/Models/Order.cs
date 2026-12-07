@@ -9,15 +9,18 @@ namespace app.Models
     {
         static int NextId = 1;
         public int Id { get; init; }
-        DateOnly CreatedAt { get; init; }
 
-        OrderStatus OrderStatus { get; set; }
+        public int UserId { get; init; }
+        public DateOnly CreatedAt { get; init; }
 
-        public Order()
+        public OrderStatus OrderStatus { get; set; }
+
+        public Order(int userId)
         {
             Id = NextId;
             NextId++;
 
+            UserId = userId;
             CreatedAt = DateOnly.FromDateTime(DateTime.Today);
             OrderStatus = OrderStatus.Processing;
         }
