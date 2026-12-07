@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace app.OrderCategory
+namespace app.Enums
 {
-    enum OrderCategory
+    enum ItemCategory
     {
         Electronic,
         Periphery,
