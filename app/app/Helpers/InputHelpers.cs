@@ -1,4 +1,5 @@
-﻿using System;
+﻿using app.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -15,5 +16,67 @@ namespace app.Helpers
             Console.WriteLine("");
             return option;
         }
+
+        public static List<string?> InputNewItem()
+        {
+            Console.Write("\nEnter item name: ");
+            string? inputName = Console.ReadLine();
+
+            Console.Write("\nEnter item category: ");
+            string? inputCategory = Console.ReadLine();
+
+            Console.Write("\nEnter item price: ");
+            string? inputPrice = Console.ReadLine();
+
+            Console.Write("\nEnter stock: ");
+            string? stockInput = Console.ReadLine();
+
+            return new List<string?> { inputName, inputCategory, inputPrice, stockInput };
+
+        }
+
+        public static bool IsValidInput(List<string?> dataList,out ItemCategory category, out double price, out int stock)
+        {
+            category = default;
+            price = default;
+            stock = default;
+
+            if (!Enum.TryParse<ItemCategory>(dataList[1], true, out category)){
+                Console.WriteLine("\nError, entered category does not exist");
+                return false;
+            }
+
+            if (!double.TryParse(dataList[2], out price) || dataList[2].Contains('.'))
+            {
+                Console.WriteLine("\nError, price must be number and use \",\" for decimal");
+                return false;
+            }
+
+            if (!int.TryParse(dataList[3], out stock))
+            {
+                Console.WriteLine("\nError, stock must be number");
+                return false;
+            }
+            return true;
+        }
+
+        public static bool IsEmptyInput(List<string?> dataList)
+        {
+            if (dataList.Contains(null))
+                return false;
+
+            foreach (var data in dataList)
+            {
+                if (data.Length == 0 || data.IsWhiteSpace())
+                {
+                    Console.WriteLine("\nError, inputs cannot be empty");
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+
     }
 }

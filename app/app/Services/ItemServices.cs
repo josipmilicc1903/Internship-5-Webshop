@@ -1,7 +1,9 @@
-﻿using app.Models;
+﻿using app.Helpers;
+using app.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using app.Enums;
 
 namespace app.Services
 {
@@ -13,5 +15,64 @@ namespace app.Services
         {
             _DataStore = dataStore;
         }
+
+        public void RunItemMenu()
+        {
+            while (true)
+            {
+                string? input = Pages.PrintItemMenu();
+                switch (input)
+                {
+                    case "1":
+                        ListAllItems();
+                        break;
+
+                    case "2":
+                        AddNewItem();
+                        break;
+
+                    case "3":
+                        break;
+
+                    case "4":
+                        return;
+
+                    default:
+                        Console.WriteLine("Wrong input entered");
+                        break;
+                }
+            }
+
+        }
+
+        public void ListAllItems()
+        {
+            foreach(var item in _DataStore.Items)
+            {
+                item.PrintInfo();
+            }
+        }
+
+        
+
+        void AddNewItem()
+        {
+            var dataList = InputHelpers.InputNewItem();
+
+            if (!InputHelpers.IsEmptyInput(dataList))
+                return;
+
+            if (!InputHelpers.IsValidInput(dataList, out ItemCategory category, out double price, out int stock))
+                return;
+
+            _DataStore.Items.Add(new Item(dataList[0], category, price, stock));
+
+            Console.WriteLine("\nItem succesfully added");
+
+        }
+
+
+
+
     }
 }

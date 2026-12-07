@@ -6,8 +6,8 @@ namespace app.Models
 {
     internal class DataStore
     {
-        List<Item> Items { get; set; }
-        List<User> Users { get; set; }
+        public List<Item> Items { get; set; }
+        public List<User> Users { get; set; }
 
         public DataStore(List<Item> items, List<User> users)
         {

@@ -28,5 +28,10 @@ namespace app.Models
             Price = price;
             Stock = stock;
         }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine($"{Id}  {ItemName} | {Category} | {Price} EUR | stock: {Stock}");
+        }
     }
 }

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using app.Helpers;
+using app.Services;
 
 namespace app
 {
@@ -10,9 +11,12 @@ namespace app
     {
         DataStore DataStore { get; set; }
 
+        ItemServices ItemServices { get; set; }
+
         public Webshop(DataStore dataStore)
         {
             DataStore = dataStore;
+            ItemServices = new ItemServices(dataStore);
         }
 
 
@@ -24,6 +28,7 @@ namespace app
                 switch (input)
                 {
                     case "1":
+                        ItemServices.RunItemMenu();
                         break;
 
                     case "2":
@@ -38,6 +43,7 @@ namespace app
                 }
             }
         }
+
 
     }
 }

@@ -23,5 +23,25 @@ namespace app.Helpers
             return option;
 
         }
+
+        internal static string? PrintItemMenu()
+        {
+            string template = """
+                ITEM MENU
+
+                1 - List all Items
+
+                2 - Add new Item
+
+                3 - Search Item
+
+                4 - Back to main menu
+
+                """;
+
+            string? option = InputHelpers.ReturnInput(template);
+            return option;
+        }
     }
+
 }
