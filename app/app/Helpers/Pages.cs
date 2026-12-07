@@ -59,6 +59,25 @@ namespace app.Helpers
             string? option = InputHelpers.ReturnInput(template);
             return option;
         }
+
+        public static string? PrintOrderMenu()
+        {
+            string template = """
+                ORDER MENU
+
+                1 - List all orders
+
+                2 - Create new order
+
+                3 - Edit order
+
+                4 - Back to main menu
+
+                """;
+
+            string? option = InputHelpers.ReturnInput(template);
+            return option;
+        }
     }
 
 }

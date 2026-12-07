@@ -8,9 +8,9 @@ namespace app.Models
     {
         public int OrderId { get; init; }
         public int ItemId { get; init; }
-        public int Quantity { get; init; }
+        public int Quantity { get; internal set; }
 
-        public int Price { get; init; }
+        public int Price { get; internal set; }
 
         public OrderItem(int orderId, int itemId, int quantity, int price)
         {

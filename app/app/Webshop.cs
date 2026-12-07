@@ -35,6 +35,7 @@ namespace app
                         break;
 
                     case "2":
+                        OrderServices.RunOrderMenu();
                         break;
 
                     case "3":
