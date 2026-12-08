@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
+using app.Enums;
 
 namespace app.Services
 {
@@ -24,7 +25,7 @@ namespace app.Services
                 switch (input)
                 {
                     case "1":
-                        PrintOrders();
+                        ListOrders();
                         break;
 
                     case "2":
@@ -32,7 +33,7 @@ namespace app.Services
                         break;
 
                     case "3":
-                      
+                        ChangeOrderStatus();
                         break;
 
                     case "4":
@@ -68,7 +69,7 @@ namespace app.Services
         }
 
 
-        void PrintOrders()
+        void ListOrders()
         {
             foreach (var order in _DataStore.Orders)
             {
@@ -78,6 +79,86 @@ namespace app.Services
                 
             }
 
+        }
+
+        bool HasEnoughStock(int stock,int quantity,OrderStatus status)
+        {
+            if (stock < quantity && status != OrderStatus.Cancelled)
+            {
+                Console.WriteLine("\nCan't change status due to stock shortage");
+                return false;
+            }
+            return true;
+        }
+
+        void UpdateStock(List<(Item item, OrderItem orderItem)> list, OrderStatus status)
+        {
+            foreach(var tuple in list)
+            {
+                if (status == OrderStatus.Cancelled)
+                    tuple.item.Stock = tuple.item.Stock + tuple.orderItem.Quantity;
+
+                else
+                    tuple.item.Stock = tuple.item.Stock - tuple.orderItem.Quantity;
+
+            }
+            
+        }
+
+        bool IsStatusChangable(List<(Item item, OrderItem orderItem)> list,OrderStatus status)
+        {
+            foreach(var pair in list)
+            {
+                if (!HasEnoughStock(pair.item.Stock, pair.orderItem.Quantity, status))
+                    return false;
+            }
+            return true;
+        }
+
+        List<(Item item,OrderItem orderItem)> CreateItemOrderTuple(Order order)
+        {
+            var list = new List<(Item item, OrderItem orderItem)>();
+            var orderItemlist = _DataStore.OrderItem.Where(oi => oi.OrderId == order.Id).ToList();
+
+            foreach (var orderItem in orderItemlist)
+            {
+                var item = _DataStore.Items.FirstOrDefault(i => i.Id == orderItem.ItemId);
+                if (item == null)
+                    continue;
+
+                list.Add((item, orderItem));
+
+            }
+            return list;
+        }
+
+
+
+        void ChangeOrderStatus()
+        {
+            ListOrders();
+
+            if (!InputHelpers.IsValidInputId(out int id))
+                return;
+
+            var order = _DataStore.Orders.FirstOrDefault(o => o.Id == id);
+
+            if (order == null)
+            {
+                Console.WriteLine("\nError, entered id does not exist");
+                return;
+            }
+
+            if (!InputHelpers.TryInputOrderStatus(out OrderStatus status))
+                return;
+
+
+            var list = CreateItemOrderTuple(order);
+
+            if (!IsStatusChangable(list, status))
+                return;
+
+            UpdateStock(list, status);
         }
 
 

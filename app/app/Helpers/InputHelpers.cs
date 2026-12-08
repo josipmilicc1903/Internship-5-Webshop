@@ -84,6 +84,42 @@ namespace app.Helpers
             return true;
         }
 
+        public static bool IsValidInputId(out int id)
+        {
+            id = default;
+            Console.Write("\nChoose id of order to change: ");
+            string? inputId = Console.ReadLine();
+
+            if (inputId == null)
+                return false;
+
+            if(!int.TryParse(inputId,out id))
+            {
+                Console.WriteLine("\nError, enter number");
+                return false;
+            }
+            return true;
+
+        }
+
+        public static bool TryInputOrderStatus(out OrderStatus status)
+        {
+            status = default;
+            Console.Write("Change status: ");
+            string? inputStatus = Console.ReadLine();
+
+            if (inputStatus == null)
+                return false;
+
+            if (!Enum.TryParse<OrderStatus>(inputStatus, true, out status))
+            {
+                Console.WriteLine("\nError, entered category does not exist");
+                return false;
+            }
+
+            return true;
+        }
+
 
     }
 }

@@ -16,7 +16,7 @@ namespace app.Models
 
         public double Price { get; init; }
 
-        public int Stock { get; init; }
+        public int Stock { get; set; }
 
         public Item(string itemName, ItemCategory category, double price, int stock)
         {
