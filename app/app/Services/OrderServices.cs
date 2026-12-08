@@ -91,6 +91,17 @@ namespace app.Services
             return true;
         }
 
+        bool StockChangeRules(OrderStatus status1, OrderStatus status2)
+        {
+            if (status1 == OrderStatus.Cancelled && status2 != OrderStatus.Cancelled)
+                return true;
+
+            if (status2 == OrderStatus.Cancelled && status1 != OrderStatus.Cancelled)
+                return true;
+
+            return false;
+        }
+
         void UpdateStock(List<(Item item, OrderItem orderItem)> list, OrderStatus status)
         {
             foreach(var tuple in list)
@@ -152,16 +163,19 @@ namespace app.Services
             if (!InputHelpers.TryInputOrderStatus(out OrderStatus status))
                 return;
 
-
             var list = CreateItemOrderTuple(order);
 
-            if (!IsStatusChangable(list, status))
-                return;
+            if (StockChangeRules(status, order.OrderStatus))
+            {
+                if (!IsStatusChangable(list, status))
+                    return;
 
-            UpdateStock(list, status);
+                UpdateStock(list, status);
+
+            }
+            order.OrderStatus = status;
+            Console.WriteLine("\nOrder succesfully edited");
         }
-
-
 
     }
 }
