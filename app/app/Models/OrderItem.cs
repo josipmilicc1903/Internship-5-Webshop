@@ -14,7 +14,7 @@ namespace app.Models
 
         public double Price { get; internal set; }
 
-        public OrderItem(int orderId, int itemId, int quantity, double price)
+        public OrderItem(int orderId, int itemId, int quantity, double Itemprice)
         {
             Id = NextId;
             NextId++;
@@ -22,7 +22,7 @@ namespace app.Models
             OrderId = orderId;
             ItemId = itemId;
             Quantity = quantity;
-            Price = price;
+            Price = Itemprice*quantity;
         }
     }
 }

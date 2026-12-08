@@ -191,7 +191,7 @@ namespace app.Services
         {
             var orderItem = list.FirstOrDefault(oi => oi.ItemId == item.Id);
             if (orderItem == null)
-                list.Add(new OrderItem(orderId, item.Id, quantity, 0));
+                list.Add(new OrderItem(orderId, item.Id, quantity, item.Price));
 
             else
             {
@@ -206,7 +206,7 @@ namespace app.Services
             var list = new List<OrderItem>();
             while (true)
             {
-                if (!InputHelpers.IsVerified("Enter yes to order"))
+                if (!InputHelpers.IsVerified("Enter yes to continue ordering"))
                     break;
 
                 ItemServices.ListAllItems(_DataStore.Items);
