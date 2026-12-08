@@ -1,10 +1,11 @@
-﻿using app.Helpers;
+﻿using app.Enums;
+using app.Helpers;
 using app.Models;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
-using app.Enums;
 
 namespace app.Services
 {
@@ -186,6 +187,19 @@ namespace app.Services
             Console.WriteLine("\nOrder succesfully edited");
         }
 
+        void UpdateTemporaryOrderList(List<OrderItem> list,Item item,int orderId,int quantity)
+        {
+            var orderItem = list.FirstOrDefault(oi => oi.ItemId == item.Id);
+            if (orderItem == null)
+                list.Add(new OrderItem(orderId, item.Id, quantity, 0));
+
+            else
+            {
+                orderItem.Quantity = orderItem.Quantity + quantity;
+                orderItem.Price = orderItem.Quantity * item.Price;
+            }
+        }
+
 
         List<OrderItem> ChooseItemsForOrder(int orderId)
         {
@@ -211,20 +225,25 @@ namespace app.Services
 
                 if (InputHelpers.IsVerified("Confirm with yes to add in order"))
                 {
-
-                    var orderItem = list.FirstOrDefault(oi => oi.ItemId == itemId);
-                    if (orderItem == null)
-                        list.Add(new OrderItem(orderId, itemId, quantity, 0));
-
-                    else
-                    {
-                        orderItem.Quantity = orderItem.Quantity + quantity;
-                        orderItem.Price = orderItem.Quantity * item.Price;
-                    }
+                    UpdateTemporaryOrderList(list, item, orderId, quantity);
                 }
 
             }
             return list;
+        }
+
+        bool IsValidOrder(List<OrderItem> list)
+        {
+            foreach(var el in list)
+            {
+                var item = _DataStore.Items.FirstOrDefault(i => i.Id == el.ItemId);
+                if (item == null)
+                    throw new Exception ("Comparing with non-existent item id");
+
+                if (!HasEnoughStock(item.Stock, el.Quantity))
+                    return false;
+            }
+            return true;
         }
 
 
@@ -245,9 +264,11 @@ namespace app.Services
 
             var list = ChooseItemsForOrder(order.Id);
 
-            foreach (var el in list)
-                Console.WriteLine($"{el.ItemId}  {el.Quantity}");
+            if (!IsValidOrder(list))
+                return;
 
+
+            
 
         }
 
