@@ -145,7 +145,7 @@ namespace app.Services
             {
                 var item = _DataStore.Items.FirstOrDefault(i => i.Id == orderItem.ItemId);
                 if (item == null)
-                    continue;
+                    throw new Exception("Item from Orderitem table does not exist");
 
                 list.Add((item, orderItem));
 
@@ -267,8 +267,14 @@ namespace app.Services
             if (!IsValidOrder(list))
                 return;
 
+            if (!InputHelpers.IsVerified("Type yes to confirm order"))
+                return;
 
-            
+            _DataStore.OrderItem.AddRange(list);
+            var tuple = CreateItemOrderTuple(order);
+            UpdateStock(tuple, order.OrderStatus);
+            _DataStore.Orders.Add(order);
+            Console.WriteLine("\nOrder created succesfully");
 
         }
 
