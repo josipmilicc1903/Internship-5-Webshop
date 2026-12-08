@@ -187,13 +187,15 @@ namespace app.Services
         }
 
 
-        void ChooseItemsForOrder(int orderId)
+        List<OrderItem> ChooseItemsForOrder(int orderId)
         {
             var list = new List<OrderItem>();
             while (true)
             {
-                ItemServices.ListAllItems(_DataStore.Items);
+                if (!InputHelpers.IsVerified("Enter yes to order"))
+                    break;
 
+                ItemServices.ListAllItems(_DataStore.Items);
                 if (!InputHelpers.ChooseItemId(out int itemId))
                     continue;
 
@@ -207,11 +209,22 @@ namespace app.Services
                 if (!InputHelpers.ChooseQuantity(out int quantity))
                     continue;
 
-                if (!HasEnoughStock(item.Stock, quantity))
-                    continue;
+                if (InputHelpers.IsVerified("Confirm with yes to add in order"))
+                {
 
-                break;
+                    var orderItem = list.FirstOrDefault(oi => oi.ItemId == itemId);
+                    if (orderItem == null)
+                        list.Add(new OrderItem(orderId, itemId, quantity, 0));
+
+                    else
+                    {
+                        orderItem.Quantity = orderItem.Quantity + quantity;
+                        orderItem.Price = orderItem.Quantity * item.Price;
+                    }
+                }
+
             }
+            return list;
         }
 
 
@@ -230,7 +243,10 @@ namespace app.Services
 
             var order = new Order(userId);
 
-            ChooseItemsForOrder(order.Id);
+            var list = ChooseItemsForOrder(order.Id);
+
+            foreach (var el in list)
+                Console.WriteLine($"{el.ItemId}  {el.Quantity}");
 
 
         }

@@ -143,8 +143,8 @@ namespace app.Helpers
         {
             itemId = default;
 
-            Console.Write("Choose item by id: ");
-            string? inputId = Console.ReadLine();
+            Console.Write("\nChoose item by id: ");
+            string inputId = Console.ReadLine();
 
             if (inputId == null)
                 return false;
@@ -160,8 +160,8 @@ namespace app.Helpers
         public static bool ChooseQuantity(out int quantity)
         {
             quantity = default;
-            Console.Write("Choose quantity: ");
-            string? inputQuantity=Console.ReadLine();
+            Console.Write("\nChoose quantity: ");
+            string inputQuantity=Console.ReadLine();
 
             if(inputQuantity == null)
             {
@@ -181,6 +181,16 @@ namespace app.Helpers
             }
             return true;
 
+        }
+
+        public static bool IsVerified(string action)
+        {
+            Console.Write($"\n{action}: ");
+            string? input = Console.ReadLine();
+            if (input.ToLower() == "yes")
+                return true;
+
+            return false;
         }
 
 
