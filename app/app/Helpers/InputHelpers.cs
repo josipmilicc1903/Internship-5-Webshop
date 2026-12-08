@@ -1,6 +1,8 @@
 ﻿using app.Enums;
+using app.Services;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace app.Helpers
@@ -118,6 +120,67 @@ namespace app.Helpers
             }
 
             return true;
+        }
+
+        public static bool TryInputUserId(out int userId)
+        {
+            userId = default;
+
+            Console.Write("\nEnter user id: ");
+            string? inputId = Console.ReadLine();
+
+            if(!int.TryParse(inputId,out userId))
+            {
+                Console.WriteLine("\nError, enter number for id");
+                return false;
+            }
+
+            return true;
+
+        }
+
+        public static bool ChooseItemId(out int itemId)
+        {
+            itemId = default;
+
+            Console.Write("Choose item by id: ");
+            string? inputId = Console.ReadLine();
+
+            if (inputId == null)
+                return false;
+
+            if(!int.TryParse(inputId,out itemId))
+            {
+                Console.WriteLine("\nError, enter number for id");
+                return false;
+            }
+            return true;   
+        }
+
+        public static bool ChooseQuantity(out int quantity)
+        {
+            quantity = default;
+            Console.Write("Choose quantity: ");
+            string? inputQuantity=Console.ReadLine();
+
+            if(inputQuantity == null)
+            {
+                return false;
+            }
+
+            if(!int.TryParse(inputQuantity,out quantity))
+            {
+                Console.WriteLine("\nError, enter number for id");
+                return false;
+            }
+
+            if(quantity <= 0)
+            {
+                Console.WriteLine("\nError, quantity can't be lower than 1");
+                return false;
+            }
+            return true;
+
         }
 
 

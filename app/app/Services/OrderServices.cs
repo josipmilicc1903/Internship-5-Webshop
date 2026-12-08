@@ -11,10 +11,15 @@ namespace app.Services
     internal class OrderServices
     {
         DataStore _DataStore;
+        UserService UserService { get; init; }
 
-        public OrderServices(DataStore dataStore)
+        ItemServices ItemServices { get; init; }
+
+        public OrderServices(DataStore dataStore,UserService userService,ItemServices itemServices)
         {
             _DataStore = dataStore;
+            UserService = userService;
+            ItemServices = itemServices;
         }
 
         public void RunOrderMenu()
@@ -29,7 +34,7 @@ namespace app.Services
                         break;
 
                     case "2":
-                      
+                        CreateOrder();
                         break;
 
                     case "3":
@@ -81,11 +86,11 @@ namespace app.Services
 
         }
 
-        bool HasEnoughStock(int stock,int quantity,OrderStatus status)
+        bool HasEnoughStock(int stock,int quantity)
         {
-            if (stock < quantity && status != OrderStatus.Cancelled)
+            if (stock < quantity)
             {
-                Console.WriteLine("\nCan't change status due to stock shortage");
+                Console.WriteLine("\nError, stock shortage");
                 return false;
             }
             return true;
@@ -93,10 +98,10 @@ namespace app.Services
 
         bool StockChangeRules(OrderStatus status1, OrderStatus status2)
         {
-            if (status1 == OrderStatus.Cancelled && status2 != OrderStatus.Cancelled)
+            if (status1 != OrderStatus.Cancelled && status2 == OrderStatus.Cancelled)
                 return true;
 
-            if (status2 == OrderStatus.Cancelled && status1 != OrderStatus.Cancelled)
+            if (status1 == OrderStatus.Cancelled && status2 != OrderStatus.Cancelled)
                 return true;
 
             return false;
@@ -118,9 +123,13 @@ namespace app.Services
 
         bool IsStatusChangable(List<(Item item, OrderItem orderItem)> list,OrderStatus status)
         {
+            if (status == OrderStatus.Cancelled)
+                return true;
+
             foreach(var pair in list)
             {
-                if (!HasEnoughStock(pair.item.Stock, pair.orderItem.Quantity, status))
+
+                if (!HasEnoughStock(pair.item.Stock, pair.orderItem.Quantity))
                     return false;
             }
             return true;
@@ -175,6 +184,55 @@ namespace app.Services
             }
             order.OrderStatus = status;
             Console.WriteLine("\nOrder succesfully edited");
+        }
+
+
+        void ChooseItemsForOrder(int orderId)
+        {
+            var list = new List<OrderItem>();
+            while (true)
+            {
+                ItemServices.ListAllItems(_DataStore.Items);
+
+                if (!InputHelpers.ChooseItemId(out int itemId))
+                    continue;
+
+                var item = _DataStore.Items.FirstOrDefault(i => i.Id == itemId);
+                if (item == null)
+                {
+                    Console.WriteLine("\nError, entered non-existent id");
+                    continue;
+                }
+
+                if (!InputHelpers.ChooseQuantity(out int quantity))
+                    continue;
+
+                if (!HasEnoughStock(item.Stock, quantity))
+                    continue;
+
+                break;
+            }
+        }
+
+
+        void CreateOrder()
+        {
+            UserService.PrintUsers(_DataStore.Users);
+
+            if (!InputHelpers.TryInputUserId(out int userId))
+                return;
+
+            if (!_DataStore.Users.Any(u => u.Id == userId))
+            {
+                Console.WriteLine("\nUser id does not exist");
+                return;
+            }
+
+            var order = new Order(userId);
+
+            ChooseItemsForOrder(order.Id);
+
+
         }
 
     }

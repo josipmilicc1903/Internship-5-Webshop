@@ -15,11 +15,14 @@ namespace app
 
         OrderServices OrderServices { get; set; }
 
+        UserService UserService { get; set; }
+
         public Webshop(DataStore dataStore)
         {
             DataStore = dataStore;
+            UserService = new UserService(dataStore);
             ItemServices = new ItemServices(dataStore);
-            OrderServices = new OrderServices(dataStore);
+            OrderServices = new OrderServices(dataStore,UserService,ItemServices);
 
         }
 
