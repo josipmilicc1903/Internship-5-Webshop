@@ -122,7 +122,11 @@ namespace app.Services
                 return;
 
             if (!Enum.TryParse<ItemCategory>(input, true, out ItemCategory category))
+            {
+                Console.WriteLine("\nEntered non existed category");
                 return;
+            }
+               
 
             var list = _DataStore.Items.Where(i => i.Category == category).ToList();
 
