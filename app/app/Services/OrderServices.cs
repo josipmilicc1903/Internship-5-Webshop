@@ -144,9 +144,6 @@ namespace app.Services
             foreach (var orderItem in orderItemlist)
             {
                 var item = _DataStore.Items.FirstOrDefault(i => i.Id == orderItem.ItemId);
-                if (item == null)
-                    throw new Exception("Item from Orderitem table does not exist");
-
                 list.Add((item, orderItem));
 
             }
@@ -234,11 +231,14 @@ namespace app.Services
 
         bool IsValidOrder(List<OrderItem> list)
         {
+            if (list.Count == 0)
+                return false;
+
             foreach(var el in list)
             {
                 var item = _DataStore.Items.FirstOrDefault(i => i.Id == el.ItemId);
                 if (item == null)
-                    throw new Exception ("Comparing with non-existent item id");
+                    return false;
 
                 if (!HasEnoughStock(item.Stock, el.Quantity))
                     return false;
