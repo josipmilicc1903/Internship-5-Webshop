@@ -10,11 +10,11 @@ namespace app.Models
         public int Id { get; init; }
         public int OrderId { get; init; }
         public int ItemId { get; init; }
-        public int Quantity { get; internal set; }
+        public int Quantity { get; set; }
 
-        public double Price { get; internal set; }
+        public double Price { get; set; }
 
-        public OrderItem(int orderId, int itemId, int quantity, double Itemprice)
+        public OrderItem(int orderId, int itemId, int quantity, double ItemPrice)
         {
             Id = NextId;
             NextId++;
@@ -22,7 +22,7 @@ namespace app.Models
             OrderId = orderId;
             ItemId = itemId;
             Quantity = quantity;
-            Price = Itemprice*quantity;
+            Price = ItemPrice*quantity;
         }
     }
 }

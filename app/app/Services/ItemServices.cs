@@ -66,7 +66,7 @@ namespace app.Services
             if (!InputHelpers.IsValidInput(dataList, out ItemCategory category, out double price, out int stock))
                 return;
 
-            _DataStore.Items.Add(new Item(dataList[0], category, price, stock));
+            _DataStore.Items.Add(new Item(dataList[0].Trim(), category, price, stock));
 
             Console.WriteLine("\nItem succesfully added");
 
@@ -115,7 +115,7 @@ namespace app.Services
 
         void SearchByItemCategory()
         {
-            Console.Write("\nSearch by category: ");
+            Console.Write("\nSearch by category (electronic,periphery,software,other): ");
             string? input = Console.ReadLine();
 
             if (input == null)

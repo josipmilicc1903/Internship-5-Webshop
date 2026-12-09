@@ -11,11 +11,11 @@ namespace app
     {
         DataStore DataStore { get; set; }
 
-        ItemServices ItemServices { get; set; }
+        ItemServices ItemServices { get; }
 
-        OrderServices OrderServices { get; set; }
+        OrderServices OrderServices { get; }
 
-        UserService UserService { get; set; }
+        UserService UserService { get; }
 
         public Webshop(DataStore dataStore)
         {
