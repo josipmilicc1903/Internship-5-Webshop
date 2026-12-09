@@ -20,7 +20,14 @@ CREATE TABLE users(
 	last_name VARCHAR(50) NOT NULL
 );
 
-
+CREATE TABLE items(
+	id SERIAL PRIMARY KEY,
+	item_name VARCHAR(50) NOT NULL UNIQUE,
+	category category NOT NULL,
+	stock INT NOT NULL CHECK(stock >= 0),
+	price DECIMAL(10,2) NOT NULL CHECK(price >= 0)
+	
+);
 
 
 
