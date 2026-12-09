@@ -31,6 +31,30 @@ CREATE TABLE items(
 );
 
 
+CREATE TABLE orders(
+	id SERIAL PRIMARY KEY,
+	created_at DATE NOT NULL,
+	status order_status NOT NULL,
+	user_id INT NOT NULL,
+
+	FOREIGN KEY(user_id) REFERENCES users(id)
+);
+
+
+CREATE TABLE order_items(
+	id SERIAL PRIMARY KEY,
+	item_id INT NOT NULL,
+	order_id INT NOT NULL,
+
+	FOREIGN KEY(item_id) REFERENCES items(id),
+	FOREIGN KEY(order_id) REFERENCES orders(id),
+	
+	UNIQUE(item_id, order_id)
+	
+);
+
+
+
 
 
 
