@@ -18,6 +18,8 @@ EXECUTE FUNCTION update_stock_trigger();
 
 
 
+
+
 CREATE FUNCTION calculate_order_item_price()
 	RETURNS TRIGGER
 	LANGUAGE PLPGSQL
@@ -35,6 +37,39 @@ CREATE TRIGGER calculate_price_trigger
 BEFORE INSERT ON order_items
 FOR EACH ROW
 EXECUTE FUNCTION calculate_order_item_price();
+
+
+
+//1
+SELECT first_name,last_name,COUNT(order_items.quantity) AS item_count ,SUM(order_items.price) AS total_price FROM users
+INNER JOIN orders
+ON users.id = orders.user_id
+INNER JOIN order_items 
+ON orders.id = order_items.order_id
+GROUP BY users.id
+ORDER BY users.id;
+
+
+//2
+SELECT items.id,item_name,category,stock,items.price,SUM(quantity) AS total_sold FROM items
+INNER JOIN order_items
+ON items.id = order_items.item_id
+GROUP BY items.id
+ORDER BY SUM(quantity) DESC
+LIMIT 5;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
