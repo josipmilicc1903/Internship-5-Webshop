@@ -1,0 +1,56 @@
+1. Što je indeks i kako ubrzava upit? Navedite dva stupca u svojoj bazi na koja biste stavili indeks i objasnite zašto baš na njih.
+
+Indeks je u SQL struktura koja omogucuje brze pretrazivanje elemenata, elementi se najscesce sortiraju u B-tree strukturu,
+time se sprjedava da se gleda svaki red kojem je big O (n) a sa indeksiranjem se moze smanjiti na O (logn)
+
+U mojoj bazi bi osobno indkesirao item_id, user_id ili email jer cesto pritrazujemo preko id-eva ta dva stupca i email koji
+imaju veliku kardinalnost 
+
+
+
+
+
+2.Objasnite kardinalnost na primjeru iz svoje baze. Na kojem stupcu indeks ima smisla, a na kojem (npr. status narudžbe) često ne pomaže i zašto?
+
+Kardinalnost je broj razlicitih vrijednost koji se mogu pojavljivati u stupcu.
+Indeks ima smisla na onom stupcu gdje je kardinalnost veca primjer, user_id, order_id…
+A kod order_status ili category nema smisla imat indeks jer im je relativno mala kardinalnost, mogu imat 3 (order_status) i 4 (category) razlicite vrijednosti
+
+
+
+
+
+3. Čemu služi EXPLAIN ANALYZE? Što znači Seq Scan, a što Index Scan u planu izvršavanja i kako po planu vidite da je indeks stvarno pomogao?
+
+Explain analyze je naredba u SQL koja pokazuje kako se naredba izvrsavala i koliko joj je vremena trebalo.
+Indeks scan - naredba se izvrsava koristeci indekse
+Seq scan- naredba se izlistavala redak po redak
+Moremo vidit po execution time, ako je vrijeme izvrsavanja manje sa index scanom onda znaci da je pomoglo 
+
+
+
+
+
+4.Zašto ne bi dodali indexe na sve stupce, je li bi to ubrzalo rad cijele baze? Što se događa s INSERT i UPDATE operacijama kad tablica ima puno indeksa?
+
+Ne dodajemo na sve stupce zato sto indeksi zauzimaju dodatnu memoriju i mogu usporiti operacije
+INSERT- unesemo novi red, ne umjesto da se samo unese sad se mora svaki indeks azurirat sta oduzima vremena
+UPDATE- kad updejtamo red, sad se dodatno mora azurirat indeks ako taj stupac koji smo ažurirali koristi indeksiranje 
+
+
+
+
+5.Što je transakcija? Navedite konkretan primjer u ovom webshopu gdje je transakcija obavezna.
+
+Transakcija je skup sql naredbi koje se izvrsavaju skupa, znaci ako sve dobro prode izvrsi se commit te pormjene se potvrduju i postaju trajne,
+a ako dode do greske poziva se rollback i dosad sve promjene se ponistavaju, i vraca se na stanje prije transakcije
+Transakcija u webshopu je obavezna kod situacije stvaranja order_item-a, 
+primjer. dodamo order_item te izracunamo cijenu -->  oduzima se stock iz item-a --> nema dovoljno stock-a  --> rollback, te se sve promjene ponistavaju 
+
+
+
+
+6.Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
+Sluze za ciscenje mrtvih redaka u bazi, VACUUM se rucno pokrece doj AUTOVACUUM se pokrece u pozadini kad se odredeni uvjeti ispune
+Mrtvi redci nastaju tokom update, delete, stare vrijednosti se ne brisu nit se nove upisuju di su stare, nego se stare vrijednosti oznacu kao mrtvi redci
+te ako se koristi updejt, nove vrijednosti se upisuju u novu memorijsku lokaciju 
