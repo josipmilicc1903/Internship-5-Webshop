@@ -1,3 +1,5 @@
+UPITI
+
 //3
 CREATE FUNCTION update_stock_trigger()
 	RETURNS TRIGGER
@@ -80,6 +82,61 @@ BEGIN
     RETURN COALESCE(total, 0);
 END;
 $$;
+
+
+
+
+
+
+//Optimizacija
+
+//neoptimizirano
+EXPLAIN ANALYZE SELECT * FROM orders
+WHERE EXTRACT(YEAR FROM created_at) = 2025
+
+
+
+//optimizirano
+CREATE INDEX index_orders_created_at
+ON orders(created_at);
+
+EXPLAIN ANALYZE SELECT *
+FROM orders
+WHERE created_at >= '2025-01-01'
+  AND created_at < '2026-01-01';
+
+//dodao sam INDEX za na created_at, te sam promjenio provjeru 
+jer za extract mora se svaki put izvuc i porvjerit, a vamo se samo provjeri jeli u rasponu 
+
+
+
+
+
+//neoptimizirano
+EXPLAIN ANALYZE 
+SELECT i.item_name,
+(SELECT COUNT(*)
+FROM order_items oi
+WHERE oi.item_id = i.id) AS broj_prodaja
+FROM items i
+ORDER BY broj_prodaja DESC;
+
+
+
+
+//optimizirano
+CREATE INDEX index_item_id
+ON order_items(item_id);
+
+EXPLAIN ANALYZE
+SELECT item_name,COUNT(quantity) FROM items
+LEFT JOIN order_items
+ON items.id = order_items.item_id
+GROUP BY items.id
+ORDER BY COUNT(quantity) DESC
+
+
+//optimizirao sam preko joina jer ce se brze izvrsit nego da se za svaki redak lista order_items, te sam dodao indeksiranje na items_id
 
 
 
