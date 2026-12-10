@@ -51,6 +51,7 @@ primjer. dodamo order_item te izracunamo cijenu -->  oduzima se stock iz item-a 
 
 
 6.Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
+
 Sluze za ciscenje mrtvih redaka u bazi, VACUUM se rucno pokrece doj AUTOVACUUM se pokrece u pozadini kad se odredeni uvjeti ispune
 Mrtvi redci nastaju tokom update, delete, stare vrijednosti se ne brisu nit se nove upisuju di su stare, nego se stare vrijednosti oznacu kao mrtvi redci
 te ako se koristi updejt, nove vrijednosti se upisuju u novu memorijsku lokaciju 
