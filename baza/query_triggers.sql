@@ -1,3 +1,4 @@
+//3
 CREATE FUNCTION update_stock_trigger()
 	RETURNS TRIGGER
 	LANGUAGE PLPGSQL
@@ -8,7 +9,7 @@ BEGIN
 	WHERE id = NEW.item_id;
 	RETURN NEW;
 END;
-$$
+$$;
 
 CREATE TRIGGER update_stock
 AFTER INSERT on order_items
@@ -31,7 +32,7 @@ BEGIN
 	WHERE id = NEW.item_id;
 	RETURN NEW;
 END;
-$$
+$$;
 
 CREATE TRIGGER calculate_price_trigger
 BEFORE INSERT ON order_items
@@ -57,6 +58,33 @@ ON items.id = order_items.item_id
 GROUP BY items.id
 ORDER BY SUM(quantity) DESC
 LIMIT 5;
+
+
+//4
+CREATE OR REPLACE FUNCTION calculate_price(p_user_id INT)
+RETURNS DECIMAL
+LANGUAGE PLPGSQL
+AS $$
+DECLARE
+    total DECIMAL;
+BEGIN
+    SELECT SUM(order_items.price)
+    INTO total
+    FROM users
+    INNER JOIN orders
+        ON users.id = orders.user_id
+    INNER JOIN order_items
+        ON orders.id = order_items.order_id
+    WHERE users.id = p_user_id;
+
+    RETURN COALESCE(total, 0);
+END;
+$$;
+
+
+
+
+
 
 
 
