@@ -12,7 +12,9 @@ imaju veliku kardinalnost
 
 2.Objasnite kardinalnost na primjeru iz svoje baze. Na kojem stupcu indeks ima smisla, a na kojem (npr. status narudžbe) često ne pomaže i zašto?
 
-Kardinalnost je broj razlicitih vrijednost koji se mogu pojavljivati u stupcu.
+Kardinalnost je broj razlicitih vrijednost koji se mogu pojavljivati u stupcu
+primjer: email ima visoku kardinalnostjer svaki korisnik mora imat jedinstveni email dok status i category imaju nisku kardinalnost jer atributi mogu imat samo
+4 razlicite vrijednosti
 Indeks ima smisla na onom stupcu gdje je kardinalnost veca primjer, user_id, order_id…
 A kod order_status ili category nema smisla imat indeks jer im je relativno mala kardinalnost, mogu imat 3 (order_status) i 4 (category) razlicite vrijednosti
 
