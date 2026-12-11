@@ -1,18 +1,3 @@
-CREATE TYPE category AS ENUM(
-	'Electronics',
-	'Periphery',
-	'Software',
-	'Other'
-);
-
-
-CREATE TYPE order_status AS ENUM(
-	'processing',
-	'sent',
-	'delivered',
-	'cancelled'
-);
-
 
 CREATE TABLE users(
 	id SERIAL PRIMARY KEY,
@@ -24,7 +9,7 @@ CREATE TABLE users(
 CREATE TABLE items(
 	id SERIAL PRIMARY KEY,
 	item_name VARCHAR(50) NOT NULL UNIQUE,
-	category category NOT NULL,
+	category VARCHAR(20) NOT NULL CHECK(category IN ('Electronics', 'Periphery', 'Software', 'Other')),
 	stock INT NOT NULL CHECK(stock >= 0),
 	price DECIMAL(10,2) NOT NULL CHECK(price > 0)
 	
@@ -34,7 +19,7 @@ CREATE TABLE items(
 CREATE TABLE orders(
 	id SERIAL PRIMARY KEY,
 	created_at DATE NOT NULL,
-	status order_status NOT NULL,
+	status VARCHAR(20) NOT NULL CHECK(status IN ('processing', 'sent', 'delivered', 'cancelled')),
 	user_id INT NOT NULL,
 
 	FOREIGN KEY(user_id) REFERENCES users(id)
@@ -56,9 +41,3 @@ CREATE TABLE order_items(
 	UNIQUE(item_id, order_id)
 	
 );
-
-
-
-
-
-
