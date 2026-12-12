@@ -1,6 +1,6 @@
 UPITI
 
-//3
+/*3*/
 CREATE FUNCTION update_stock_trigger()
 	RETURNS TRIGGER
 	LANGUAGE PLPGSQL
@@ -43,7 +43,7 @@ EXECUTE FUNCTION calculate_order_item_price();
 
 
 
-//1
+/*1*/
 SELECT first_name,last_name,COUNT(order_items.quantity) AS item_count ,SUM(order_items.price) AS total_price FROM users
 INNER JOIN orders
 ON users.id = orders.user_id
@@ -53,7 +53,7 @@ GROUP BY users.id
 ORDER BY users.id;
 
 
-//2
+/*2*/
 SELECT items.id,item_name,category,stock,items.price,SUM(quantity) AS total_sold FROM items
 INNER JOIN order_items
 ON items.id = order_items.item_id
@@ -62,7 +62,7 @@ ORDER BY SUM(quantity) DESC
 LIMIT 5;
 
 
-//4
+/*4*/
 CREATE OR REPLACE FUNCTION calculate_price(p_user_id INT)
 RETURNS DECIMAL
 LANGUAGE PLPGSQL
@@ -88,15 +88,15 @@ $$;
 
 
 
-//Optimizacija
+/*Optimizacija*/
 
-//neoptimizirano
+/*Neoptimizirano*/
 EXPLAIN ANALYZE SELECT * FROM orders
 WHERE EXTRACT(YEAR FROM created_at) = 2025
 
 
 
-//optimizirano
+/*Optimizirano*/
 CREATE INDEX index_orders_created_at
 ON orders(created_at);
 
@@ -112,7 +112,7 @@ jer za extract mora se svaki put izvuc i porvjerit, a vamo se samo provjeri jeli
 
 
 
-//neoptimizirano
+/*Neoptimizirano*/
 EXPLAIN ANALYZE 
 SELECT i.item_name,
 (SELECT COUNT(*)
@@ -124,7 +124,7 @@ ORDER BY broj_prodaja DESC;
 
 
 
-//optimizirano
+/*Optimizirano*/
 CREATE INDEX index_item_id
 ON order_items(item_id);
 
@@ -136,8 +136,8 @@ GROUP BY items.id
 ORDER BY COUNT(quantity) DESC
 
 
-//optimizirao sam preko joina jer ce se brze izvrsit nego da se za svaki redak lista order_items, te sam dodao indeksiranje na items_id
-
+/*optimizirao sam preko joina jer ce se brze izvrsit nego da se za svaki redak lista order_items, te sam dodao indeksiranje na items_id
+*/
 
 
 
